@@ -1,0 +1,12 @@
+class Solution {
+  int findGCD(List<int> nums) {
+    int minNum = nums.reduce(min);
+    int maxNum = nums.reduce(max);
+    while(minNum != 0){
+        int temp = minNum;
+        minNum = maxNum % minNum;
+        maxNum = temp;
+    }
+    return maxNum;
+  }
+}
