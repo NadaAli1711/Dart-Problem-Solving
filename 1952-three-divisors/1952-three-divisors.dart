@@ -7,9 +7,7 @@ class Solution {
     if(root == root.toInt()){
         for(int i = 1 ; i <= sqrt(root) ; i++){
             if(root % i == 0){
-                print(root);
                 divisors ++;
-                print(divisors);
             }
         }
     }
