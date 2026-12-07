@@ -1,0 +1,18 @@
+class Solution {
+  int kthFactor(int n, int k) {
+    List<int> tempList = [];
+    for(int i = 1 ; i <= sqrt(n) ; i++){
+        if(n % i == 0){
+            tempList.add(i);
+        }
+    }
+    for(int i = tempList.length - 1 ; i >= 0 ; i--){
+        int factor = n ~/ tempList[i];
+        if(n % factor == 0 && factor != tempList[i]){
+            tempList.add(factor);
+        }
+    }
+    if(tempList.length < k)return -1;
+    return tempList[k - 1];
+  }
+}
